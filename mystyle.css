@@ -182,7 +182,6 @@ div#hmenu ul img.icons {
     vertical-align: middle;
 } */
 
-
 body {
     padding: 30px;
 }
@@ -367,33 +366,29 @@ div#hmenu ul img.icons {
     vertical-align: middle;
 }
 
-/* ===== Responsive additions (the original desktop design is above) ===== */
+/* ===== Responsive additions (your original styles are above) ===== */
 
-/* Lets the menu wrap onto a second line without overlapping the text */
 div#hmenu { height: auto; }
 
-/* Tablets and smartphones: same order, stacked in one column */
+/* Tablets and small laptops: same side-by-side layout, smaller photo */
 @media (max-width: 1024px) {
     body { padding: 20px; overflow-wrap: anywhere; }
+    body > img { width: 40%; height: auto; margin-right: 20px; }
+    div#title h1 { font-size: 32px; line-height: 1.2; }
+    div#hmenu { line-height: 44px; }
+    div#hmenu ul li a { display: inline-block; }
+}
 
+/* Smartphones: photo on top, everything else below in the same order */
+@media (max-width: 600px) {
+    body { padding: 14px; }
     body > img {
         float: none;
         display: block;
-        width: 60%;
-        max-width: 420px;
-        height: auto;
+        width: 70%;
         margin: 0 auto;
     }
-
     div#title { padding: 1em 0; }
-    div#title h1 { font-size: clamp(26px, 7vw, 42px); line-height: 1.15; }
-    div#hmenu { line-height: 44px; }
-    div#hmenu ul li a { display: inline-block; }
+    div#title h1 { font-size: 28px; }
     div#publications, div#service, div#about { font-size: 16px; line-height: 1.6; }
-}
-
-/* Small phones */
-@media (max-width: 480px) {
-    body { padding: 14px; }
-    body > img { width: 80%; }
 }
